@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="POST">
+    {% csrf_token %}
+    <h2>Enter Marks:</h2>
+    StudentRoll#: <input type="text" name="roll">
+    English: <input type="number" name="english"><br>
+    Telugu: <input tyoe="number" name="telugu"><br>
+    Maths: <input type="number" name="maths"><br>
+    Science: <input type="number" name="science"><br><br>
+    <button type="submit">Save</button>
+
+</form>
+{% endblock%}

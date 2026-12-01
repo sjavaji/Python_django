@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Search Student</h2>
+<form method="POST">
+    {% csrf_token %}
+    
+    Enter Student Roll#: <input type="number" name="roll">
+    <button type="submit">Submit</button>
+</form>
+<form>
+    <table border="5" cellpadding="9" cellspacing="0">
+        <thead>
+            <tr><strong>Student Details:</strong></tr> 
+            <tr>
+                <th>RollNumber</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Course</th>
+            </tr>
+        </thead>    
+        <tbody>
+            <tr>
+                <td>{{student.roll}}</td>
+                <td>{{student.name}}</td>
+                <td>{{student.age}}</td>
+                <td>{{student.course}}</td>
+            </tr>
+        </tbody>
+        <thead>
+            <tr>
+                <th>English</th>
+                <th>Telugu</th>
+                <th>Maths</th>
+                <th>Science</th>
+            </tr>
+        </thead>
+        <tbody>
+            <td>{{marks.english}}</td>
+            <td>{{marks.telugu}}</td>
+            <td>{{marks.maths}}</td>
+            <td>{{marks.science}}</td>
+        </tbody>
+        
+    </table>
+</form>
+{% endblock %}
